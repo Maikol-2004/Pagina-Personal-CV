@@ -45,3 +45,7 @@ for(const [id,title,kicker,subtitle,color,asset] of [['fitness','Fitness App','B
   const art=`<image href="${await coverPhoto(asset)}" width="1400" height="850" preserveAspectRatio="xMidYMid slice"/><rect width="1400" height="850" fill="#090a0b" opacity=".18"/>`
   await writeFile(new URL(id+'.svg',dir),coverFrame(title,kicker,subtitle,color,art))
 }
+
+// El Toro: the original homepage artwork, unmodified and fitted without cropping.
+const toroHero='data:image/webp;base64,'+(await readFile(new URL('approved/el-toro.webp',root))).toString('base64')
+await writeFile(new URL('el-toro.svg',dir),`<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1440" viewBox="0 0 1400 1120" data-cover="original-hero"><title>El Toro</title><desc>Imagen de portada original de la demo, ilustración gastronómica generada; rediseño no oficial.</desc><rect width="1400" height="1120" fill="#17100d"/><image href="${toroHero}" x="0" y="0" width="1400" height="800" preserveAspectRatio="xMidYMid meet"/><path d="M75 848H1325" stroke="#b78e58" stroke-opacity=".6"/><text x="75" y="950" font-family="Georgia,serif" font-size="108" fill="#f3e8d7">EL TORO</text><text x="80" y="1014" font-family="Arial,sans-serif" letter-spacing="4" font-size="23" fill="#c6a575">MAJADAHONDA · EXPERIENCIA GASTRONÓMICA</text><text x="80" y="1073" font-family="Arial,sans-serif" font-size="18" fill="#e1cfb8">DEMO WEB · REDISEÑO NO OFICIAL</text><text x="1325" y="1073" text-anchor="end" font-family="Arial,sans-serif" font-size="24" fill="#e1cfb8">VISITAR WEB ↗</text></svg>`)

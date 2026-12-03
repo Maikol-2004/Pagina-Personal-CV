@@ -25,15 +25,16 @@ export default function App() {
 
   const closeDialog = useCallback(()=>setDlg(null),[])
   const openProject = useCallback(
-    (data: Project, rect: DOMRect | null) => {if(data.detailMode!=='announcement')setDlg({ kind: 'project', data, rect })},
+    (data: Project, rect: DOMRect | null) => {if(data.detailMode==='external'){if(data.externalUrl)window.location.assign(data.externalUrl);return}if(data.detailMode!=='announcement')setDlg({ kind: 'project', data, rect })},
     [],
   )
   // Las ramas de proyecto de la constelación abren la ficha de proyecto; el resto, la ficha de etapa.
   const openStage = useCallback((data: Stage, rect: DOMRect | null) => {
     const project =
       data.kind === 'project' ? projects.find((p) => `proj-${p.id}` === data.id) : undefined
-    setDlg(project ? { kind: 'project', data: project, rect } : { kind: 'stage', data, rect })
-  }, [])
+    if(project){openProject(project,rect);return}
+    setDlg({kind:'stage',data,rect})
+  }, [openProject])
 
   return (
     <>

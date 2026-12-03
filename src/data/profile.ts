@@ -388,6 +388,38 @@ export const yearLabel = (s: Stage) => (s.end === null ? 'Hoy' : String(s.end ??
 export const timelineStages = stages.filter((s) => s.start !== undefined)
 
 export const projects: Project[] = [
+  {"id":"el-toro","title":"El Toro","accent":"experiencia gastronómica digital.","summary":"Rediseño web no oficial de El Toro en Majadahonda, presentado como demo de portafolio.","context":"Proyecto web · Demo de portafolio · 2026","role":"Diseño y desarrollo web","status":"Demo disponible","technologies":["Next.js","React","TypeScript","Supabase"],"objectives":["Explorar la carta y la experiencia gastronómica desde una web interactiva."],"features":["Portada editorial, carta, ronda de pinchos y especialidades."],"technical":["Next.js, React y TypeScript; recursos gráficos propios de la demo."],"links":[{"label":"Visitar la demo","href":"https://el-toro-demo.vercel.app/"}],"tone":"#b78e58","visual":"el-toro","provisional":false,"detailMode":"external","externalUrl":"https://el-toro-demo.vercel.app/"},
+  {
+    id: 'matchup',
+    title: 'MatchUp',
+    accent: 'app Android de partidos.',
+    summary:
+      'Aplicación Android para organizar y unirse a partidos de fútbol, pádel y basket: crear partidos, pedir plaza, añadir amigos y seguir las invitaciones desde el móvil.',
+    context: 'Proyecto personal · Android · 2026',
+    role: 'Diseño y desarrollo',
+    status: 'En desarrollo',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android Studio'],
+    objectives: [
+      'Facilitar que un grupo organice un partido y que otros jugadores encuentren plaza cerca.',
+      'Reunir en una sola app el partido, los jugadores, las solicitudes y las notificaciones.',
+    ],
+    features: [
+      'Introducción y onboarding animados, acceso con cuentas locales y creación de avatar.',
+      'Inicio con categorías por deporte, partidos recomendados y barra de ocupación por partido.',
+      'Creación de partidos con nivel, lugar, fecha, capacidad, precio, vestuarios, material y modo privado.',
+      'Solicitudes de plaza, invitaciones, amigos, notificaciones y perfil público de cada jugador.',
+    ],
+    technical: [
+      'Interfaz íntegra con Jetpack Compose y Material 3 sobre Android (minSdk 26), unas 10.800 líneas de Kotlin.',
+      'Persistencia local con SharedPreferences: partidos, cuentas, amistades, solicitudes y categorías.',
+      'Pantallas separadas por responsabilidad y repositorios locales para categorías, social y notificaciones.',
+    ],
+    links: [],
+    tone: '#e0b892',
+    visual: 'matchup',
+    provisional: false,
+  },
+  {"id":"fitness","title":"Fitness App","accent":"entrenamiento y bienestar.","summary":"Aplicación Android local-first para organizar rutinas, registrar sesiones y unificar hábitos de bienestar. Los módulos de salud, nutrición, hidratación y sueño forman parte de su evolución.","context":"Proyecto personal · Android · 2026","role":"Diseño y desarrollo","status":"En desarrollo","technologies":["Kotlin","Jetpack Compose","Material 3","Room","DataStore"],"objectives":["Reunir entrenamiento y hábitos personales en una experiencia coherente."],"features":["Editor de rutinas.","Registro de series, descansos y sesiones.","Historial de entrenamiento."],"technical":["Capturas de pruebas H2 del repositorio FitnessApp; registros locales y arquitectura Android. Integración con reloj y otros módulos no se presenta como finalizada."],"links":[],"tone":"#d0bfa5","visual":"fitness","provisional":false,"detailMode":"case-study"},
   {
     id: 'ashesfire',
     title: 'AshesFire',
@@ -418,36 +450,6 @@ export const projects: Project[] = [
     ],
     tone: '#d2a27e',
     visual: 'ashesfire',
-    provisional: false,
-  },
-  {
-    id: 'matchup',
-    title: 'MatchUp',
-    accent: 'app Android de partidos.',
-    summary:
-      'Aplicación Android para organizar y unirse a partidos de fútbol, pádel y basket: crear partidos, pedir plaza, añadir amigos y seguir las invitaciones desde el móvil.',
-    context: 'Proyecto personal · Android · 2026',
-    role: 'Diseño y desarrollo',
-    status: 'En desarrollo',
-    technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Android Studio'],
-    objectives: [
-      'Facilitar que un grupo organice un partido y que otros jugadores encuentren plaza cerca.',
-      'Reunir en una sola app el partido, los jugadores, las solicitudes y las notificaciones.',
-    ],
-    features: [
-      'Introducción y onboarding animados, acceso con cuentas locales y creación de avatar.',
-      'Inicio con categorías por deporte, partidos recomendados y barra de ocupación por partido.',
-      'Creación de partidos con nivel, lugar, fecha, capacidad, precio, vestuarios, material y modo privado.',
-      'Solicitudes de plaza, invitaciones, amigos, notificaciones y perfil público de cada jugador.',
-    ],
-    technical: [
-      'Interfaz íntegra con Jetpack Compose y Material 3 sobre Android (minSdk 26), unas 10.800 líneas de Kotlin.',
-      'Persistencia local con SharedPreferences: partidos, cuentas, amistades, solicitudes y categorías.',
-      'Pantallas separadas por responsabilidad y repositorios locales para categorías, social y notificaciones.',
-    ],
-    links: [],
-    tone: '#e0b892',
-    visual: 'matchup',
     provisional: false,
   },
   {
@@ -520,7 +522,6 @@ export const projects: Project[] = [
     provisional: false,
   },
   {"id":"lingo","title":"LINGO","accent":"inglés, paso a paso.","summary":"Aplicación Android personal para aprender inglés mediante una academia, progreso y actividades educativas. Actualmente en desarrollo.","context":"Proyecto personal · Android · 2026","role":"Diseño y desarrollo","status":"En desarrollo","technologies":["Kotlin","Jetpack Compose","Material 3","Room","DataStore"],"objectives":["Crear una experiencia de aprendizaje progresiva y local-first."],"features":["Base de navegación y persistencia local; contenido educativo en desarrollo."],"technical":["Arquitectura Android con ViewModel, StateFlow, Room y DataStore."],"links":[],"tone":"#95c6b8","visual":"lingo","provisional":false,"detailMode":"announcement"},
-  {"id":"fitness","title":"Fitness App","accent":"entrenamiento y bienestar.","summary":"Aplicación Android local-first para organizar rutinas, registrar sesiones y unificar hábitos de bienestar. Los módulos de salud, nutrición, hidratación y sueño forman parte de su evolución.","context":"Proyecto personal · Android · 2026","role":"Diseño y desarrollo","status":"En desarrollo","technologies":["Kotlin","Jetpack Compose","Material 3","Room","DataStore"],"objectives":["Reunir entrenamiento y hábitos personales en una experiencia coherente."],"features":["Editor de rutinas.","Registro de series, descansos y sesiones.","Historial de entrenamiento."],"technical":["Capturas de pruebas H2 del repositorio FitnessApp; registros locales y arquitectura Android. Integración con reloj y otros módulos no se presenta como finalizada."],"links":[],"tone":"#d0bfa5","visual":"fitness","provisional":false,"detailMode":"case-study"},
   {"id":"eurogrip","title":"Eurogrip","accent":"catálogo digital de neumáticos.","summary":"Web comercial para explorar neumáticos por medida, modelo y tipo de vehículo, con presentación técnica y visual del producto.","context":"Proyecto web · 2026","role":"Diseño y desarrollo web","status":"En desarrollo","technologies":["HTML","CSS","JavaScript","Three.js"],"objectives":["Facilitar la búsqueda de neumáticos y el contacto comercial."],"features":["Catálogo y filtros por medida y características.","Ficha de producto con imágenes desde distintos ángulos.","Representación técnica y rueda 3D."],"technical":["Sitio estático adaptable con catálogo de modelos y visualización Three.js. No se afirma que exista compra y pago online."],"links":[],"tone":"#bd655c","visual":"eurogrip","provisional":false,"detailMode":"case-study"}
 ]
 

@@ -53,11 +53,12 @@ export interface Project {
   links: { label: string; href: string }[]
   tone: string
   /** Qué ilustración mostrar en la ficha. */
-  visual: 'ashesfire' | 'matchup' | 'journey' | 'portfolio' | 'lingo' | 'fitness' | 'eurogrip'
+  visual: 'ashesfire' | 'matchup' | 'journey' | 'portfolio' | 'lingo' | 'fitness' | 'eurogrip' | 'el-toro'
   /** true = ficha de ejemplo pendiente de validación. */
   provisional: boolean
   /** Announcement-only or documented case study; ordinary projects retain their interactive experience. */
-  detailMode?: 'announcement' | 'case-study'
+  detailMode?: 'announcement' | 'case-study' | 'external'
+  externalUrl?: string
 }
 
 export interface SkillGroup {

@@ -6,7 +6,9 @@ await mkdir('artifacts/gallery',{recursive:true})
 const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 const base='http://127.0.0.1:4173/'
 const names=['AshesFire','MatchUp','My Journey','Portfolio narrativo']
-const allNames=[...names,'LINGO','Fitness App','Eurogrip']
+const allNames=['El Toro','MatchUp','Fitness App','AshesFire','My Journey','Portfolio narrativo','LINGO','Eurogrip']
+const external='https://el-toro-demo.vercel.app/'
+const lingoIndex=allNames.indexOf('LINGO')
 const chapters=['screens','features','stack','demo']
 const sizes=[{width:390,height:844},{width:1440,height:900}]
 async function ready(page){
@@ -39,8 +41,8 @@ try{
       await access.waitFor()
       const entries=access.getByRole('button')
       assert.equal(await entries.count(),allNames.length)
-      assert.equal(await entries.nth(4).getAttribute('aria-disabled'),'true')
-      await entries.nth(4).evaluate(el=>el.click())
+      assert.equal(await entries.nth(lingoIndex).getAttribute('aria-disabled'),'true')
+      await entries.nth(lingoIndex).evaluate(el=>el.click())
       assert.equal(await page.getByRole('dialog').count(),0)
       const modes=new Set()
       assert.equal(await page.locator('.hero-actions a').count(),2)
@@ -48,14 +50,14 @@ try{
       assert.equal(await page.locator('.exhibition-directory--fallback').count(),1)
       assert.equal(await page.locator('.reception-grid').count(),0)
       await page.getByLabel('Filtrar experiencias').selectOption('project')
-      assert.equal(await page.locator('.tree__stage').count(),6)
+      assert.equal(await page.locator('.tree__stage').count(),7)
       await page.getByLabel('Filtrar experiencias').selectOption('all')
       assert.equal(await page.locator('.skill-ledger').count(),4)
       assert.ok(await page.locator('.skill-ledger').evaluateAll(rows=>rows.every(row=>{const icon=row.querySelector('svg').getBoundingClientRect(),heading=row.querySelector('h3').getBoundingClientRect();return icon.bottom<=heading.top+1})))
       assert.ok(await page.locator('.hero-title').evaluate(el=>el.scrollWidth<=el.clientWidth+2),'Hero title should fit its layout')
       assert.equal(await page.locator('.contact-links a[href="https://github.com/Maikol-2004"]').count(),1)
       for(let i=0;i<names.length;i++){
-        await entries.nth(i).click()
+        await entries.nth(allNames.indexOf(names[i])).click()
         const dialog=page.getByRole('dialog')
         await dialog.waitFor();await ready(page)
         modes.add(await dialog.getAttribute('data-motion'))
@@ -107,7 +109,7 @@ try{
         }
         await close(page)
       }
-      for(const i of [5,6]){
+      for(const i of [2,7]){
         await entries.nth(i).click();await page.getByRole('dialog').waitFor();await ready(page)
         assert.match(await page.locator('.case-study h2').innerText(),new RegExp(allNames[i]))
         assert.equal(await page.locator('.case-evidence img').count(),3)
@@ -115,8 +117,12 @@ try{
         await close(page)
       }
       assert.equal(modes.size,names.length)
-      await entries.first().click()
+      await entries.nth(allNames.indexOf('AshesFire')).click()
       await close(page)
+      await context.route(external,r=>r.fulfill({status:200,contentType:'text/html',body:'<title>El Toro test destination</title>'}))
+      await entries.first().click()
+      await page.waitForURL(external)
+      assert.equal(await page.getByRole('dialog').count(),0)
       assert.deepEqual(errors,[])
       console.log('PASS four project overviews, preview navigation, chapters and return',viewport,reducedMotion)
       await context.close()
@@ -135,7 +141,7 @@ try{
     async function walk(i){
       await gallery.evaluate((el,index)=>{
         const view=el.querySelector('.gallery-viewport')
-        window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top+(el.clientHeight-view.clientHeight)*(21+8*index)/75)
+        window.scrollTo(0,window.scrollY+el.getBoundingClientRect().top+(el.clientHeight-view.clientHeight)*(21+8*index)/(21+8*7+6))
       },i)
     }
     for(const id of ['ashesfire','matchup','my-journey','portfolio-narrativo']){
@@ -148,6 +154,8 @@ try{
       assert.match(poster,/data-cover="approved-art"/,'Expected the approved campaign image for '+id)
     }
     for(const id of ['lingo','fitness','eurogrip']){const r=await page.request.get(base+'gallery-posters/editorial/'+id+'.svg');assert.ok(r.ok());assert.match(await r.text(),/data-cover="project-editorial"/)}
+    const toroCover=await page.request.get(base+'gallery-posters/editorial/el-toro.svg')
+    assert.ok(toroCover.ok());assert.match(await toroCover.text(),/data-cover="original-hero"/)
     await walk(0)
     await page.locator('.gallery-viewport canvas').waitFor()
     assert.equal(await page.getByLabel('Ambiente de la galería').count(),0)
@@ -172,9 +180,10 @@ try{
     await page.screenshot({path:'artifacts/gallery/'+viewport.width+'-museum.png'})
     for(let i=0;i<allNames.length;i++){
       await walk(i)
+      if(i===0){await context.route(external,r=>r.fulfill({status:200,contentType:'text/html',body:'<title>El Toro test destination</title>'}));await page.getByRole('button',{name:'Visitar web de El Toro ↗',exact:true}).click();await page.waitForURL(external);assert.equal(await page.getByRole('dialog').count(),0);await page.goto(base,{waitUntil:'domcontentloaded'});await gallery.waitFor();await page.getByLabel('Calidad gráfica').selectOption('medium');continue}
       const observe=page.getByRole('button',{name:'Observar '+allNames[i]+' ↗',exact:true})
       await observe.waitFor();await observe.click()
-      if(i===4){await page.locator('.gallery-coming').waitFor();assert.equal(await page.getByRole('button',{name:/Entrar al proyecto/}).count(),0);await page.getByRole('button',{name:/Continuar recorrido/}).click();continue}
+      if(i===lingoIndex){await page.locator('.gallery-coming').waitFor();assert.equal(await page.getByRole('button',{name:/Entrar al proyecto/}).count(),0);await page.getByRole('button',{name:/Continuar recorrido/}).click();continue}
       const enter=page.getByRole('button',{name:/Entrar al proyecto/})
       await enter.waitFor()
       assert.equal(await page.getByRole('dialog').count(),0)
@@ -182,7 +191,7 @@ try{
       await enter.click()
       await page.getByRole('dialog').waitFor()
       await ready(page)
-      assert.ok((await page.locator(i>4?'.case-study h2':'.px-overview h2').textContent()).includes(allNames[i]))
+      assert.ok((await page.locator([2,7].includes(i)?'.case-study h2':'.px-overview h2').textContent()).includes(allNames[i]))
       await close(page)
       await enter.waitFor()
       assert.ok(Math.abs((await page.evaluate(()=>window.scrollY))-scrollBefore)<65)
@@ -194,16 +203,16 @@ try{
     await directory.waitFor()
     const archive=directory.getByRole('button')
     assert.equal(await archive.count(),allNames.length)
-    assert.equal(await archive.nth(4).getAttribute('aria-disabled'),'true')
-    await archive.nth(4).evaluate(el=>el.click())
+    assert.equal(await archive.nth(lingoIndex).getAttribute('aria-disabled'),'true')
+    await archive.nth(lingoIndex).evaluate(el=>el.click())
     assert.equal(await page.getByRole('dialog').count(),0)
-    await archive.first().click()
+    await archive.nth(allNames.indexOf('AshesFire')).click()
     await ready(page)
     await close(page)
     await directory.waitFor()
     await page.screenshot({path:'artifacts/gallery/'+viewport.width+'-final-wall.png'})
     assert.deepEqual(errors,[])
-    console.log('PASS seven WebGL exhibits, final-wall directory and return',viewport)
+    console.log('PASS eight WebGL exhibits, final-wall directory and return',viewport)
     await context.close()
   }
 }finally{await browser.close()}

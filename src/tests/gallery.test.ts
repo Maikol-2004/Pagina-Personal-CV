@@ -67,8 +67,10 @@ describe('gallery release regressions',()=>{
     expect(projectCosts(10,50,100,0).margin).toBeNull()
   })
   it('has a unique showcase and documented assets for the four original interactive projects',()=>{
-    expect(projects.map(p=>p.id)).toEqual(['ashesfire','matchup','my-journey','portfolio-narrativo','lingo','fitness','eurogrip'])
+    expect(projects.map(p=>p.id)).toEqual(['el-toro','matchup','fitness','ashesfire','my-journey','portfolio-narrativo','lingo','eurogrip'])
     expect(projects.find(p=>p.id==='lingo')?.detailMode).toBe('announcement')
+    expect(projects[0].detailMode).toBe('external')
+    expect(projects[0].externalUrl).toBe('https://el-toro-demo.vercel.app/')
     expect(new Set(projects.map(p=>p.id)).size).toBe(projects.length)
     for(const p of projects.filter(p=>!p.detailMode)){
       const layers=PROJECT_LAYERS[p.id]

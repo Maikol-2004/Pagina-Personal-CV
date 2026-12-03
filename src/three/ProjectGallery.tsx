@@ -149,7 +149,7 @@ function Reception({progress}:{progress:React.RefObject<number>}){
       <Block position={[0,0,-.08]} size={[5.1,3.3,.18]} color="#27282a"/>
       <Block position={[0,1.67,.02]} size={[5.1,.035,.05]} color="#d2a27e" metal={.7}/>
       <Block position={[0,-1.67,.02]} size={[5.1,.035,.05]} color="#d2a27e" metal={.7}/>
-      <Html transform position={[0,0,.12]} distanceFactor={5} style={{pointerEvents:'none'}}><div className="gallery-reception"><strong>MG.</strong><span>THE EXHIBITION</span><p>Siete proyectos. Una trayectoria.</p></div></Html>
+      <Html transform position={[0,0,.12]} distanceFactor={5} style={{pointerEvents:'none'}}><div className="gallery-reception"><strong>MG.</strong><span>THE EXHIBITION</span><p>{projects.length} proyectos. Una trayectoria.</p></div></Html>
     </group>)}
     <pointLight ref={light} position={[0,3.4,1.5]} color="#ecddc7" intensity={11} distance={10}/>
     <Html position={[0,3.35,-2.4]} transform distanceFactor={7} style={{pointerEvents:'none'}}><div className="gallery-entry-sign">THE EXHIBITION <span>↓</span></div></Html>
@@ -330,7 +330,7 @@ function Room({progress,selected,phase,quality,adaptiveDpr,yaw,onSelect,onArrive
     <ExhibitionLights selected={selected} phase={phase}/>
     <mesh position={[0,2.3,ROOM_BACK_Z+.26]} material={materials.wall}><boxGeometry args={[5.4,4.1,.14]}/></mesh>
     <Block position={[0,4.32,ROOM_BACK_Z+.44]} size={[5.4,.08,.16]} color="#b69d80" metal={.7}/>
-    <Html position={[0,2.35,ROOM_BACK_Z+.55]} transform distanceFactor={6} style={{pointerEvents:'none'}}><div className="gallery-end"><strong>MG.</strong><span>ARCHIVO / 07</span><p>El final del recorrido.</p></div></Html>
+    <Html position={[0,2.35,ROOM_BACK_Z+.55]} transform distanceFactor={6} style={{pointerEvents:'none'}}><div className="gallery-end"><strong>MG.</strong><span>ARCHIVO / {String(projects.length).padStart(2,'0')}</span><p>El final del recorrido.</p></div></Html>
     <pointLight position={[0,3.8,ROOM_BACK_Z+2.2]} color="#e8d5bc" intensity={12} distance={7}/>
     <ContactStrips/>
     {quality==='ultra'&&!mobile&&<ExhibitShadow enabled/>}
@@ -440,6 +440,7 @@ export default function ProjectGallery({onOpen,activeProjectId,paused=false}:Pro
   },[phase])
   function select(i:number){
     if(performance.now()<ignoreClick.current)return
+    if(projects[i].detailMode==='external'&&phase==='walking'){onOpen(projects[i],null);return}
     if(phase==='focused'&&projects[i].detailMode==='announcement')return
     yaw.current=0
     const next=nextSelection(phase,selected,i)
@@ -486,10 +487,10 @@ export default function ProjectGallery({onOpen,activeProjectId,paused=false}:Pro
       <div className="gallery-instruction">{phase==='turning'?'Girando hacia la exposición…':phase==='focused'?(selected!==null&&projects[selected].detailMode==='announcement'?'En desarrollo · Próximamente':'Pulsa otra vez para entrar · Desplázate para continuar'):phase==='entering'||phase==='inside'?'Entrando en la experiencia…':atEnd?'Desliza para continuar hacia mis competencias':nearestProject===null?'Desplázate para avanzar · Arrastra a los lados para mirar':'Toca una exposición para observarla'}</div>
       {phase==='focused'&&selected!==null&&<div className="gallery-focus">{projects[selected].detailMode==='announcement'?<span className="gallery-coming">En desarrollo · Próximamente</span>:<button onClick={()=>select(selected)}>Entrar al proyecto ↗</button>}<button onClick={resume}>Continuar recorrido →</button></div>}
       {directory&&<div className="gallery-wall-directory"><ProjectIndex onOpen={onOpen}/></div>}
-      {phase==='walking'&&!directory&&nearestProject!==null&&<div className="gallery-near"><button onClick={()=>select(nearestProject)}>Observar {projects[nearestProject].title} ↗</button></div>}
+      {phase==='walking'&&!directory&&nearestProject!==null&&<div className="gallery-near"><button onClick={()=>select(nearestProject)}>{projects[nearestProject].detailMode==='external'?'Visitar web de':'Observar'} {projects[nearestProject].title} ↗</button></div>}
     </div></div>}
     {fallback&&<div className="container"><p className="gallery-fallback-note">Explora los proyectos directamente, sin animación 3D.</p><ProjectIndex onOpen={onOpen} fallback/></div>}
     <div className="gallery-return"><a className="pill" href="#proyectos">Volver al inicio ↑</a><a className="pill" href="#habilidades">Continuar a competencias →</a></div>
-    <p className="gallery-material-credit">Portadas editoriales de cada proyecto · capturas originales y demostraciones en el interior.</p>
+    <p className="gallery-material-credit">Portadas de cada proyecto · capturas, demostraciones y experiencias web.</p>
   </div>
 }

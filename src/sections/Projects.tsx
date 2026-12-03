@@ -37,7 +37,7 @@ export function Projects({ onOpen, activeProjectId, paused=false }: Props) {
       <SectionLabel n="04" left="Proyectos" right="Lo que construyo" />
       <div className="section-heading" data-reveal>
         <h2 id="pr-title">Proyectos<br/><em>destacados.</em></h2>
-        <div className="projects-intro-copy"><p>Siete proyectos, una exposición interactiva. Descubre sus soluciones, tecnologías y demostraciones.</p><a className="projects-intro-link" href="#gallery-mount">Entrar en la exposición <span aria-hidden="true">↓</span></a></div>
+        <div className="projects-intro-copy"><p>Ocho proyectos, una exposición interactiva. Descubre sus soluciones, tecnologías y demostraciones.</p><a className="projects-intro-link" href="#gallery-mount">Entrar en la exposición <span aria-hidden="true">↓</span></a></div>
       </div>
     </div>
     <div id="gallery-mount"><GalleryBoundary fallback={direct}><Suspense fallback={<p className="container gallery-unavailable" role="status">Preparando la exposición…</p>}>
